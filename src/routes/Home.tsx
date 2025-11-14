@@ -1,5 +1,12 @@
+import { Button, HStack } from "@chakra-ui/react";
+
 const Home = () => {
-  return <div>Home</div>;
+  return (
+    <HStack>
+      <Button>Click me</Button>
+      <Button>Click me</Button>
+    </HStack>
+  );
 };
 
 export default Home;
