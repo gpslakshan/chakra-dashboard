@@ -1,23 +1,7 @@
-import { Outlet, Link } from "react-router";
+import DashboardLayout from "@/components/layout/DashboardLayout";
 
 const Root = () => {
-  return (
-    <div>
-      <nav>
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-        </ul>
-      </nav>
-      <main>
-        <Outlet />
-      </main>
-    </div>
-  );
+  return <DashboardLayout />;
 };
 
 export default Root;
