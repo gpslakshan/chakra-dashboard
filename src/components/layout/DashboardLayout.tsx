@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { Box, Button, Flex, Grid, useBreakpointValue } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  Flex,
+  Grid,
+  Text,
+  useBreakpointValue,
+} from "@chakra-ui/react";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
 import { Outlet } from "react-router";
 
@@ -69,7 +76,7 @@ const DashboardLayout = () => {
               <FaArrowRight />
             ) : (
               <>
-                Collapse
+                <Text textStyle="xs">Collapse</Text>
                 <FaArrowLeft />
               </>
             )}
