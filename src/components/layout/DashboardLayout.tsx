@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  Box,
-  Flex,
-  Grid,
-  IconButton,
-  useBreakpointValue,
-} from "@chakra-ui/react";
+import { Box, Button, Flex, Grid, useBreakpointValue } from "@chakra-ui/react";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa6";
 import { Outlet } from "react-router";
 
@@ -16,7 +10,7 @@ const DashboardLayout = () => {
   // Sidebar width logic:
   // - On mobile: always collapsed (60px)
   // - On desktop: collapsible (240px or 60px)
-  const sidebarWidth = isMobile ? "60px" : isCollapsed ? "60px" : "240px";
+  const sidebarWidth = isMobile ? "60px" : isCollapsed ? "60px" : "120px";
 
   return (
     <Grid
@@ -33,7 +27,7 @@ const DashboardLayout = () => {
         gridArea="sidebar"
         bg="teal.muted"
         color="white"
-        p="4"
+        p="2"
         direction="column"
         justify="space-between" // ← places toggle button at bottom
         transition="width 0.2s ease"
@@ -62,7 +56,7 @@ const DashboardLayout = () => {
 
         {/* TOGGLE BUTTON AT BOTTOM (desktop only) */}
         {!isMobile && (
-          <IconButton
+          <Button
             aria-label="Toggle sidebar"
             size="sm"
             mb={4}
@@ -71,8 +65,15 @@ const DashboardLayout = () => {
             _hover={{ bg: "teal.solid" }} // ← Strong hover contrast
             color="white"
           >
-            {isCollapsed ? <FaArrowRight /> : <FaArrowLeft />}
-          </IconButton>
+            {isCollapsed ? (
+              <FaArrowRight />
+            ) : (
+              <>
+                Collapse
+                <FaArrowLeft />
+              </>
+            )}
+          </Button>
         )}
       </Flex>
 
