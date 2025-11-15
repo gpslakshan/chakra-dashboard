@@ -31,7 +31,7 @@ const DashboardLayout = () => {
       {/* SIDEBAR */}
       <Flex
         gridArea="sidebar"
-        bg="teal.500"
+        bg="teal.muted"
         color="white"
         p="4"
         direction="column"
@@ -67,8 +67,8 @@ const DashboardLayout = () => {
             size="sm"
             mb={4}
             onClick={() => setIsCollapsed(!isCollapsed)}
-            bg="teal.600" // ← Matches sidebar, darker for contrast
-            _hover={{ bg: "teal.700" }} // ← Strong hover contrast
+            bg="teal.emphasized" // ← Matches sidebar, darker for contrast
+            _hover={{ bg: "teal.solid" }} // ← Strong hover contrast
             color="white"
           >
             {isCollapsed ? <FaArrowRight /> : <FaArrowLeft />}
