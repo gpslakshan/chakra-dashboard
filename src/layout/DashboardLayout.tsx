@@ -5,24 +5,27 @@ import { Outlet } from "react-router";
 
 const DashboardLayout = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [activeParent, setActiveParent] = useState<string | null>(null);
+
   const isMobile = useBreakpointValue({ base: true, lg: false });
-  const sidebarWidth = isMobile ? "60px" : isCollapsed ? "60px" : "120px";
+
+  const mainWidth = isMobile ? "60px" : isCollapsed ? "60px" : "120px";
+  const secondaryWidth = activeParent ? "240px" : "0px";
 
   return (
     <Grid
-      templateAreas={{
-        base: `"sidebar main"`,
-        md: `"sidebar main"`,
-      }}
-      gridTemplateColumns={`${sidebarWidth} 1fr`}
+      templateAreas={`"sidebar sidebarSecondary main"`}
+      gridTemplateColumns={`${mainWidth} ${secondaryWidth} 1fr`}
       h="100vh"
-      bg="gray.50"
+      bg="gray.fg"
     >
-      {/* SIDEBAR */}
+      {/* MAIN SIDEBAR */}
       <Sidebar
         isCollapsed={isCollapsed}
         setIsCollapsed={setIsCollapsed}
         isMobile={isMobile}
+        activeParent={activeParent}
+        setActiveParent={setActiveParent}
       />
 
       {/* MAIN CONTENT */}

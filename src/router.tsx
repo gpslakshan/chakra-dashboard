@@ -20,6 +20,7 @@ export const router = createBrowserRouter([
       {
         path: "insights",
         element: <Insights />,
+        children: [{ index: true, element: <Insights /> }],
       },
       {
         path: "monitor",
