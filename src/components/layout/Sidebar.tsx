@@ -67,7 +67,7 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isMobile }: Props) => {
                     color="white"
                   >
                     {icon}
-                    {!isCollapsed && <Text>{label}</Text>}
+                    {!isCollapsed && !isMobile && <Text>{label}</Text>}
                   </Flex>
                 )}
               </NavLink>
