@@ -17,7 +17,7 @@ const DashboardLayout = () => {
       templateAreas={`"sidebar sidebarSecondary main"`}
       gridTemplateColumns={`${mainWidth} ${secondaryWidth} 1fr`}
       h="100vh"
-      bg="gray.fg"
+      bg="white"
     >
       {/* MAIN SIDEBAR */}
       <Sidebar
@@ -29,7 +29,7 @@ const DashboardLayout = () => {
       />
 
       {/* MAIN CONTENT */}
-      <Box gridArea="main" p="6" overflowY="auto">
+      <Box gridArea="main" p="6" overflowY="auto" color="black">
         <Outlet />
       </Box>
     </Grid>
